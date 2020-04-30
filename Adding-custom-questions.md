@@ -1,0 +1,24 @@
+## Overview
+By default Pathfinder ships with a default 20+ questions. These questions are static and cannot be changed or replaced.
+However it is possible to add extra questions to the assessment survey in conjunction with the standard questions.
+
+
+## Configuration
+
+1. Users need to create a custom question file and mount it into the pathfinder-server pod. A JSON schema is used to valida the structure of the file. This schema can be found @ _pathfinder-server/src/main/resources/questions/question-schema.json_
+
+2. In the deployment config set the environment variable _CUSTOM_QUESTIONS_ to point to the file. 
+e.g. CUSTOM_QUESTIONS:/tmp/questions/custom-question-data-1page-2-valid.json
+
+The custom questions file is loaded and processed at startup. 
+An example file can be found at src/test/resources/test-data/custom-question-data-1page-2-valid.json
+
+If the custom questions file is structured incorrectly or invalid then the questions will be ignored and the assessment survey will just present the default questions.
+
+## Current functionality
+
+***
+
+All questions are mandatory and cannot be skipped.
+All questions are in the default list format, no other question types are supported at this stage
+Additional subsequent processing around the custom questions isn't possible at this stage.
