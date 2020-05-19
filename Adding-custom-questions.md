@@ -10,6 +10,10 @@ However it is possible to add extra questions to the assessment survey in conjun
 2. In the Pathfinder Server deployment config set the environment variable _CUSTOM_QUESTIONS_ to point to the file. 
 e.g. CUSTOM_QUESTIONS:/tmp/questions/custom-question-data-1page-2-valid.json
 
+3. To pick up the new questions the Pathfinder-server pod will have to be restarted.
+
+4. To revert back to the out of the box set of questions just unset the _CUSTOM_QUESTIONS_ in the DeploymentConfig or unmount the volume with the question file.
+
 ## Processing
 
 * The custom questions file is loaded and processed at startup. 
@@ -20,3 +24,4 @@ e.g. CUSTOM_QUESTIONS:/tmp/questions/custom-question-data-1page-2-valid.json
 * All questions are mandatory and cannot be skipped.
 * All questions are in the default list format, no other question types are supported at this stage
 * Additional subsequent processing around the custom questions isn't possible at this stage.
+
