@@ -15,12 +15,14 @@ e.g. CUSTOM_QUESTIONS:/tmp/questions/custom-question-data-1page-2-valid.json
 4. To revert back to the out of the box set of questions just unset the _CUSTOM_QUESTIONS_ in the DeploymentConfig or unmount the volume with the question file.
 
 ### OpenShift CLI commands
+$ pwd
+~/pathfinder/pathfinder-server 
 
 * $ oc create cm customquestions --from-file=src/main/resources/questions/custom-questions-example.json
 
-* $ oc set volumes dc/pathfinder-server --add -t configmap --name=customQuestionsFile -m /tmp --configmap-name=customquestions 
+* $ oc set volumes dc/pathfinder-server --add -t configmap --name=customquestionsfile -m /tmp/questions --configmap-name=customquestions 
 
-* $ oc set env dc/pathfinder-server CUSTOM-QUESTIONS=/tmp/custom-questions-example.json
+* $ oc set env dc/pathfinder-server CUSTOM_QUESTIONS=/tmp/questions/custom-questions-example.json
 
 ## Processing
 
