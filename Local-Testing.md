@@ -8,6 +8,10 @@ For example
 
 ## Pathfinder UI
 
+First set the requisite environment variable
+
+`export PATHFINDER_SERVER=http://pathfinder-server:8080`
+
 You can run a local copy of the UI by using the following command
 
 `mvn clean package -DdisableTracking=true -DskipTests -Djetty.port=8083 jetty:run`
